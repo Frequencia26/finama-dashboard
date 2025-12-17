@@ -1,11 +1,34 @@
-import { Grid, Stack, Typography } from "@mui/material"
+import { Backdrop, CircularProgress, Grid, Stack, Typography } from "@mui/material"
 import logo from '../../resources/logo-finama.png'
 import theme from "../../styles/theme"
 import Card from "./components/Card"
 import { useNavigate } from "react-router-dom"
+import { useEffect, useState } from "react"
+import type Curso from "../../types/Curso"
+import axios from "../../axios/createAxios"
+import Alert from "./components/Alert"
 
 export default function Home() {
+    const [cursos, setCursos] = useState<Curso[]>([]);
+    const [isAlertOpen, setAlertOpen] = useState(false);
+    const [alertText, setAlertText] = useState('');
+    const [isFetching, setFetching] = useState(false);
     const navigate = useNavigate();
+
+    function setErrorText(error: string) {
+        setAlertOpen(true); setAlertText(error);
+    }
+
+    useEffect(() => {
+        setFetching(true);
+        axios.get('/cursos')
+            .then(res => {
+                if (res.data)
+                    setCursos(res.data);
+            })
+            .catch(() => setErrorText('Houve algum erro ao buscar cursos!'))
+            .finally(() => setFetching(false));
+    }, []);
 
     return (
         <Stack alignItems='center'>
@@ -14,7 +37,7 @@ export default function Home() {
                 RESULTADOS
             </Typography>
             <Typography fontWeight='bold' fontSize={24}>
-                Veja os resultados da pesquisa CPA 2024.1
+                Veja os resultados da pesquisa CPA 2025.2
             </Typography>
             <Grid container marginTop={3} width='100%'>
                 <Grid size={{ xs: 1, sm: 3 }} />
@@ -23,18 +46,37 @@ export default function Home() {
                         <Card
                             title='Acesse o resultado geral da pesquisa com dados acumulados de todos os cursos.'
                             buttonText='Resultado Geral'
+                            onClick={() => navigate('/geral')}
                         />
                     </Grid>
+                    {
+                        cursos.map(o =>
+                            <Grid size={6}>
+                                <Card
+                                    title={`Acesse o resultado da pesquisa com dados para o curso de ${o.nome_curso}.`}
+                                    buttonText={o.nome_curso}
+                                    onClick={() => navigate('/resultados', { state: { titulo: o.nome_curso, filtro: { id_curso: o.id_curso } } })}
+                                />
+                            </Grid>
+                        )
+                    }
                     <Grid size={6}>
                         <Card
-                            title='Acesse o resultado geral da pesquisa com dados acumulados de todos os cursos.'
-                            buttonText='Resultado Geral'
-                            onClick={() => navigate('/curso')}
+                            title='Acesse o resultado da pesquisa com respostas dos professores.'
+                            buttonText='Docentes'
+                            onClick={() => navigate('/resultados')}
                         />
                     </Grid>
                 </Grid>
                 <Grid size={{ xs: 1, sm: 3 }} />
             </Grid>
+            <Alert
+                open={isAlertOpen}
+                message={alertText}
+            />
+            <Backdrop open={isFetching}>
+                <CircularProgress />
+            </Backdrop>
         </Stack>
     )
 }
