@@ -26,6 +26,9 @@ export default function CardGrafico({ sequencia, pergunta, respostas, ...props }
                 <Typography fontWeight='bold' fontSize={19}>
                     {sequencia} - {pergunta.pergunta.replaceAll('[?]', '')}
                 </Typography>
+                <Typography>
+                    {respostas.length} respostas
+                </Typography>
                 {
                     !respostaDigitada ? <>
                         <TableContainer component={Paper}>

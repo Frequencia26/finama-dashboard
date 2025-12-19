@@ -28,6 +28,9 @@ export default function CardGrafico({ sequencia, pergunta, cursos, respostas, ..
                 <Typography fontWeight='bold' fontSize={19}>
                     {sequencia} - {pergunta.pergunta.replaceAll('[?]', '')}
                 </Typography>
+                <Typography>
+                    {respostas.length} respostas
+                </Typography>
                 {
                     (pergunta.tipo_pergunta !== 3 && pergunta.tipo_pergunta !== 4) ? <>
                         <TableContainer component={Paper}>

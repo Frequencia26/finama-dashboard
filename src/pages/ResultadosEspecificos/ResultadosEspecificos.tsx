@@ -3,7 +3,7 @@ import theme from "../../styles/theme"
 import HomeCard from "../Home/components/Card"
 import Button from "../../components/Button"
 import CardGrafico from "./components/CardGrafico"
-import { useLocation } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 import { useEffect, useState } from "react"
 import Alert from "../Home/components/Alert"
 import axios from "../../axios/createAxios"
@@ -15,9 +15,12 @@ export default function ResultadosEspecificos() {
     const [alertText, setAlertText] = useState('');
     const [isFetching, setFetching] = useState(false);
     const { state } = useLocation();
+    const navigate = useNavigate();
 
     const [perguntas, setPerguntas] = useState<Pergunta[]>([]);
     const [respostas, setRespostas] = useState<Resposta[]>([]);
+
+    const isMainPage = state?.cargo === 1 && !state?.filtro?.id_turma && !state?.agrupamento;
 
     function setErrorText(error: string) {
         setAlertOpen(true); setAlertText(error);
@@ -27,11 +30,11 @@ export default function ResultadosEspecificos() {
         (async () => {
             try {
                 setFetching(true);
-                const resPerguntas = await axios.get('/perguntas/1');
+                const resPerguntas = await axios.get('/perguntas/' + state.cargo);
 
                 if (resPerguntas.data) {
                     const perguntas = resPerguntas.data as Pergunta[];
-                    setPerguntas(perguntas);
+                    setPerguntas(state?.agrupamento ? perguntas.filter(o => o.id_agrupamento === state.agrupamento) : perguntas);
 
                     const resRespostas = await axios.post('/respostas/filtrarperguntas', { perguntas: perguntas.map(o => o.id_pergunta), ...state.filtro });
                     if (resRespostas.data)
@@ -53,26 +56,29 @@ export default function ResultadosEspecificos() {
             <Grid container marginTop={3} width='100%'>
                 <Grid size={{ xs: 1, sm: 3 }} />
                 <Grid container size={{ xs: 10, sm: 6 }} spacing={4}>
-                    <Grid size={6}>
-                        <HomeCard sx={{ minHeight: 100 }}>
-                            <Typography>
-                                Acesse os resultados por turma ou professores da disciplina de Direito.
-                            </Typography>
-                            <Grid container spacing={2}>
-                                <Grid size={6}>
-                                    <Button fullWidth>
-                                        Turmas
-                                    </Button>
+                    {
+                        isMainPage &&
+                        <Grid size={6}>
+                            <HomeCard sx={{ minHeight: 100 }}>
+                                <Typography>
+                                    Acesse os resultados por turma ou professores da disciplina de Direito.
+                                </Typography>
+                                <Grid container spacing={2}>
+                                    <Grid size={6}>
+                                        <Button fullWidth onClick={() => navigate('/turmas', { state: state.curso })}>
+                                            Turmas
+                                        </Button>
+                                    </Grid>
+                                    <Grid size={6}>
+                                        <Button fullWidth onClick={() => navigate('/professores', { state: state.curso })}>
+                                            Professores
+                                        </Button>
+                                    </Grid>
                                 </Grid>
-                                <Grid size={6}>
-                                    <Button fullWidth>
-                                        Professores
-                                    </Button>
-                                </Grid>
-                            </Grid>
-                        </HomeCard>
-                    </Grid>
-                    <Grid size={6}>
+                            </HomeCard>
+                        </Grid>
+                    }
+                    <Grid size={isMainPage ? 6 : 12}>
                         <HomeCard
                             title='Para imprimir os resultados, clique no botão abaixo.'
                             buttonText='Imprimir página'

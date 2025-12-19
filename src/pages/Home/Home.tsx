@@ -55,7 +55,7 @@ export default function Home() {
                                 <Card
                                     title={`Acesse o resultado da pesquisa com dados para o curso de ${o.nome_curso}.`}
                                     buttonText={o.nome_curso}
-                                    onClick={() => navigate('/resultados', { state: { titulo: o.nome_curso, filtro: { id_curso: o.id_curso } } })}
+                                    onClick={() => navigate('/resultados', { state: { cargo: 1, titulo: o.nome_curso, filtro: { id_curso: o.id_curso }, curso: o } })}
                                 />
                             </Grid>
                         )
@@ -64,7 +64,7 @@ export default function Home() {
                         <Card
                             title='Acesse o resultado da pesquisa com respostas dos professores.'
                             buttonText='Docentes'
-                            onClick={() => navigate('/resultados')}
+                            onClick={() => navigate('/resultados', { state: { cargo: 2, titulo: 'Professores' } })}
                         />
                     </Grid>
                 </Grid>
