@@ -31,8 +31,8 @@ export default function Home() {
     }, []);
 
     return (
-        <Stack alignItems='center'>
-            <img src={logo} style={{ maxWidth: 750 }} />
+        <Stack alignItems='center' marginBottom={5}>
+            <img src={logo} style={{ maxWidth: 750, width: '100%' }} />
             <Typography fontWeight='bold' fontSize={30} color={theme.palette.primary.main}>
                 RESULTADOS
             </Typography>
@@ -40,9 +40,10 @@ export default function Home() {
                 Veja os resultados da pesquisa CPA 2025.2
             </Typography>
             <Grid container marginTop={3} width='100%'>
-                <Grid size={{ xs: 1, sm: 3 }} />
-                <Grid container size={{ xs: 10, sm: 6 }} spacing={4}>
-                    <Grid size={6}>
+                <Grid size={{ sm: 1, md: 3 }} />
+
+                <Grid container size={{ sm: 10, md: 6 }} spacing={4}>
+                    <Grid size={{ sm: 12, md: 6 }}>
                         <Card
                             title='Acesse o resultado geral da pesquisa com dados acumulados de todos os cursos.'
                             buttonText='Resultado Geral'
@@ -51,7 +52,7 @@ export default function Home() {
                     </Grid>
                     {
                         cursos.map(o =>
-                            <Grid size={6}>
+                            <Grid size={{ sm: 12, md: 6 }}>
                                 <Card
                                     title={`Acesse o resultado da pesquisa com dados para o curso de ${o.nome_curso}.`}
                                     buttonText={o.nome_curso}
@@ -60,7 +61,7 @@ export default function Home() {
                             </Grid>
                         )
                     }
-                    <Grid size={6}>
+                    <Grid size={{ sm: 12, md: 6 }}>
                         <Card
                             title='Acesse o resultado da pesquisa com respostas dos professores.'
                             buttonText='Docentes'
@@ -68,7 +69,8 @@ export default function Home() {
                         />
                     </Grid>
                 </Grid>
-                <Grid size={{ xs: 1, sm: 3 }} />
+
+                <Grid size={{ sm: 1, md: 3 }} />
             </Grid>
             <Alert
                 open={isAlertOpen}

@@ -49,16 +49,18 @@ export default function ResultadosEspecificos() {
     }, []);
 
     return (
-        <Stack alignItems='center' marginTop={7}>
-            <Typography fontWeight='bold' fontSize={30} color={theme.palette.primary.main}>
+        <Stack alignItems='center' marginTop={7} sx={{ '@media print': { marginTop: 0 } }}>
+            <Typography textAlign='center' fontWeight='bold' fontSize={30} color={theme.palette.primary.main} sx={{ '@media print': { color: 'black', fontSize: 22 } }}>
                 RESULTADOS - {state.titulo}
             </Typography>
+
             <Grid container marginTop={3} width='100%'>
-                <Grid size={{ xs: 1, sm: 3 }} />
-                <Grid container size={{ xs: 10, sm: 6 }} spacing={4}>
+                <Grid size={{ sm: 1, md: 3 }} />
+
+                <Grid container size={{ sm: 10, md: 6 }} spacing={4}>
                     {
                         isMainPage &&
-                        <Grid size={6}>
+                        <Grid size={6} sx={{ displayPrint: 'none' }}>
                             <HomeCard sx={{ minHeight: 100 }}>
                                 <Typography>
                                     Acesse os resultados por turma ou professores da disciplina de Direito.
@@ -78,12 +80,23 @@ export default function ResultadosEspecificos() {
                             </HomeCard>
                         </Grid>
                     }
-                    <Grid size={isMainPage ? 6 : 12}>
-                        <HomeCard
-                            title='Para imprimir os resultados, clique no botão abaixo.'
-                            buttonText='Imprimir página'
-                            sx={{ minHeight: 100 }}
-                        />
+                    <Grid size={isMainPage ? 6 : 12} sx={{ displayPrint: 'none' }}>
+                        <HomeCard sx={{
+                            border: '1px solid #a8a8a8ff',
+                            padding: 4,
+                            borderRadius: 3
+                        }}>
+                            <Stack spacing={2} alignItems='center'>
+                                <Typography textAlign='center'>
+                                    Para imprimir o resultado geral, clique no botão abaixo.
+                                </Typography>
+                                <Grid container>
+                                    <Button onClick={() => window.print()}>
+                                        Imprimir Página
+                                    </Button>
+                                </Grid>
+                            </Stack>
+                        </HomeCard>
                     </Grid>
                     {
                         perguntas.map((o, i) =>
@@ -97,7 +110,8 @@ export default function ResultadosEspecificos() {
                         )
                     }
                 </Grid>
-                <Grid size={{ xs: 1, sm: 3 }} />
+
+                <Grid size={{ sm: 1, md: 3 }} />
             </Grid>
             <Alert
                 open={isAlertOpen}

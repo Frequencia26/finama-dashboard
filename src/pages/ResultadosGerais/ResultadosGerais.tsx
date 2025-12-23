@@ -49,27 +49,28 @@ export default function ResultadosGerais() {
     }, []);
 
     return (
-        <Stack alignItems='center' marginTop={7}>
-            <Typography fontWeight='bold' fontSize={30} color={theme.palette.primary.main}>
+        <Stack alignItems='center' marginTop={7} sx={{ '@media print': { marginTop: 0 } }}>
+            <Typography textAlign='center' fontWeight='bold' fontSize={30} color={theme.palette.primary.main} sx={{ '@media print': { color: 'black', fontSize: 22 } }}>
                 RESULTADOS - CURSO
             </Typography>
 
-            <Grid container marginTop={3} width='100%'>
-                <Grid size={{ xs: 1, sm: 3 }} />
+            <Grid container marginTop={3} width='100%' sx={{ '@media print': { marginTop: 0 } }}>
+                <Grid size={{ sm: 1, md: 3 }} />
 
-                <Grid container size={{ xs: 10, sm: 6 }} spacing={4}>
+                <Grid container size={{ sm: 10, md: 6 }} spacing={4} sx={{'@media print': {gap: 2}}}>
                     <Grid size={12}>
                         <Card sx={{
                             border: '1px solid #a8a8a8ff',
                             padding: 4,
                             borderRadius: 3,
+                            displayPrint: 'none'
                         }}>
                             <Stack spacing={2} alignItems='center'>
                                 <Typography textAlign='center'>
                                     Para imprimir o resultado geral, clique no botão abaixo.
                                 </Typography>
                                 <Grid container>
-                                    <Button onClick={() => { }}>
+                                    <Button onClick={() => window.print()}>
                                         Imprimir Página
                                     </Button>
                                 </Grid>
@@ -91,7 +92,7 @@ export default function ResultadosGerais() {
                     }
                 </Grid>
 
-                <Grid size={{ xs: 1, sm: 3 }} />
+                <Grid size={{ sm: 1, md: 3 }} />
             </Grid>
             <Alert
                 open={isAlertOpen}

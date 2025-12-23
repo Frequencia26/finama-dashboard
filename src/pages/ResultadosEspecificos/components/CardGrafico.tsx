@@ -1,4 +1,4 @@
-import { Box, Card as CardMui, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography, type CardProps } from "@mui/material"
+import { Card as CardMui, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography, type CardProps } from "@mui/material"
 import { pieArcLabelClasses, PieChart } from "@mui/x-charts";
 import { displayPercentage } from "../../../utils/displayPercentage";
 import type Resposta from "../../../types/Resposta";
@@ -13,20 +13,25 @@ interface Parameters extends CardProps {
 export default function CardGrafico({ sequencia, pergunta, respostas, ...props }: Parameters) {
     const respostasSet = [...new Set(respostas.map(o => o.resposta))];
     const respostaDigitada = pergunta.tipo_pergunta === 3 || pergunta.tipo_pergunta === 4;
+    const tableMediaPrint = { '@media print': { fontSize: 9 } };
 
     return (
         <CardMui sx={{
             border: '1px solid #a8a8a8ff',
             padding: 4,
-            borderRadius: 3
+            borderRadius: 3,
+            '@media print': {
+                borderColor: 'black',
+                breakInside: 'avoid'
+            }
         }}
             {...props}
         >
-            <Stack spacing={2}>
-                <Typography fontWeight='bold' fontSize={19}>
+            <Stack spacing={2} sx={{ '@media print': { gap: 0 } }}>
+                <Typography fontWeight='bold' fontSize={19} sx={{ '@media print': { fontSize: 14, lineHeight: 1.2 } }}>
                     {sequencia} - {pergunta.pergunta.replaceAll('[?]', '')}
                 </Typography>
-                <Typography>
+                <Typography sx={{ '@media print': { fontSize: 10, lineHeight: 0 } }}>
                     {respostas.length} respostas
                 </Typography>
                 {
@@ -37,7 +42,7 @@ export default function CardGrafico({ sequencia, pergunta, respostas, ...props }
                                     <TableRow sx={{ bgcolor: '#ecececff' }}>
                                         {
                                             respostasSet.map((o, i) =>
-                                                <TableCell key={i}>{o}</TableCell>
+                                                <TableCell key={i} sx={tableMediaPrint}>{o}</TableCell>
                                             )
                                         }
                                     </TableRow>
@@ -46,7 +51,7 @@ export default function CardGrafico({ sequencia, pergunta, respostas, ...props }
                                     <TableRow>
                                         {
                                             respostasSet.map((s, i) =>
-                                                <TableCell key={i}>
+                                                <TableCell key={i} sx={tableMediaPrint}>
                                                     {((respostas
                                                         .filter(r => r.resposta === s).length
                                                         / respostas.length * 100) || 0)
@@ -77,7 +82,10 @@ export default function CardGrafico({ sequencia, pergunta, respostas, ...props }
                                     fontWeight: 'bold',
                                     fontFamily: 'Segoe UI, ui-sans-serif, sans-serif',
                                     textShadow: '0 0 2px white',
-                                    fontSize: 12
+                                    fontSize: 12,
+                                    '@media print': {
+                                        fontSize: 8
+                                    }
                                 }
                             }}
                             localeText={{
@@ -85,11 +93,11 @@ export default function CardGrafico({ sequencia, pergunta, respostas, ...props }
                             }}
                         />
                     </> :
-                        <Stack spacing={2} sx={{ height: 200, overflowY: 'auto' }}>
+                        <Stack spacing={2} sx={{ height: 200, overflowY: 'auto', '@media print': { gap: 0, height: 'auto' } }}>
                             {
                                 respostas.map((o, i) =>
                                     <CardMui key={i} sx={{ padding: 1, flexShrink: 0 }}>
-                                        <Typography>
+                                        <Typography sx={{ '@media print': { fontSize: 10 } }}>
                                             {o.resposta}
                                         </Typography>
                                     </CardMui>
