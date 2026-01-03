@@ -1,17 +1,16 @@
 import { Card as CardMui, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography, type CardProps } from "@mui/material"
-import { pieArcLabelClasses, PieChart } from "@mui/x-charts";
+import type ServerResponse from "../../../types/ServerResponse";
 import { displayPercentage } from "../../../utils/displayPercentage";
-import type Resposta from "../../../types/Resposta";
-import type Pergunta from "../../../types/Pergunta";
+import { pieArcLabelClasses, PieChart } from "@mui/x-charts";
 
 interface Parameters extends CardProps {
     sequencia: number;
-    pergunta: Pergunta;
-    respostas: Resposta[];
+    respostas: ServerResponse;
 }
 
-export default function CardGrafico({ sequencia, pergunta, respostas, ...props }: Parameters) {
-    const respostasSet = [...new Set(respostas.map(o => o.resposta))];
+export default function CardGrafico({ sequencia, respostas, ...props }: Parameters) {
+    const respostasSet = respostas.respostasSet;
+    const pergunta = respostas.pergunta;
     const respostaDigitada = pergunta.tipo_pergunta === 3 || pergunta.tipo_pergunta === 4;
     const tableMediaPrint = { '@media print': { fontSize: 9 } };
 
@@ -32,7 +31,7 @@ export default function CardGrafico({ sequencia, pergunta, respostas, ...props }
                     {sequencia} - {pergunta.pergunta.replaceAll('[?]', '')}
                 </Typography>
                 <Typography sx={{ '@media print': { fontSize: 10, lineHeight: 0 } }}>
-                    {respostas.length} respostas
+                    {respostas.totalRespostas} respostas
                 </Typography>
                 {
                     !respostaDigitada ? <>
@@ -41,7 +40,7 @@ export default function CardGrafico({ sequencia, pergunta, respostas, ...props }
                                 <TableHead>
                                     <TableRow sx={{ bgcolor: '#ecececff' }}>
                                         {
-                                            respostasSet.map((o, i) =>
+                                            respostasSet.map(o => o.resposta).map((o, i) =>
                                                 <TableCell key={i} sx={tableMediaPrint}>{o}</TableCell>
                                             )
                                         }
@@ -50,12 +49,9 @@ export default function CardGrafico({ sequencia, pergunta, respostas, ...props }
                                 <TableBody>
                                     <TableRow>
                                         {
-                                            respostasSet.map((s, i) =>
+                                            respostasSet.map((o, i) =>
                                                 <TableCell key={i} sx={tableMediaPrint}>
-                                                    {((respostas
-                                                        .filter(r => r.resposta === s).length
-                                                        / respostas.length * 100) || 0)
-                                                        .toLocaleString('pt-br', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}%
+                                                    {o.porcentagem}
                                                 </TableCell>
                                             )
                                         }
@@ -68,8 +64,8 @@ export default function CardGrafico({ sequencia, pergunta, respostas, ...props }
                                 {
                                     data: respostasSet.map((o, i) => ({
                                         id: i,
-                                        value: (respostas.filter(r => r.resposta === o).length / respostas.length * 100) || 0,
-                                        label: o
+                                        value: o.porcentagemNum,
+                                        label: o.resposta
                                     })),
                                     arcLabel: 'formattedValue',
                                     arcLabelRadius: 50,
@@ -95,7 +91,7 @@ export default function CardGrafico({ sequencia, pergunta, respostas, ...props }
                     </> :
                         <Stack spacing={2} sx={{ height: 200, overflowY: 'auto', '@media print': { gap: 0, height: 'auto' } }}>
                             {
-                                respostas.map((o, i) =>
+                                respostas.respostasSet.map((o, i) =>
                                     <CardMui key={i} sx={{ padding: 1, flexShrink: 0 }}>
                                         <Typography sx={{ '@media print': { fontSize: 10 } }}>
                                             {o.resposta}

@@ -9,6 +9,7 @@ import Alert from "../Home/components/Alert"
 import axios from "../../axios/createAxios"
 import type Pergunta from "../../types/Pergunta"
 import type Resposta from "../../types/Resposta"
+import type ServerResponse from "../../types/ServerResponse"
 
 export default function ResultadosEspecificos() {
     const [isAlertOpen, setAlertOpen] = useState(false);
@@ -18,7 +19,7 @@ export default function ResultadosEspecificos() {
     const navigate = useNavigate();
 
     const [perguntas, setPerguntas] = useState<Pergunta[]>([]);
-    const [respostas, setRespostas] = useState<Resposta[]>([]);
+    const [respostas, setRespostas] = useState<{ resposta: Resposta[], body: ServerResponse[] }>({ resposta: [], body: [] });
 
     const isMainPage = state?.cargo === 1 && !state?.filtro?.id_turma && !state?.agrupamento;
 
@@ -36,7 +37,7 @@ export default function ResultadosEspecificos() {
                     const perguntas = resPerguntas.data as Pergunta[];
                     setPerguntas(state?.agrupamento ? perguntas.filter(o => o.id_agrupamento === state.agrupamento) : perguntas);
 
-                    const resRespostas = await axios.post('/respostas/filtrarperguntas', { perguntas: perguntas.map(o => o.id_pergunta), ...state.filtro });
+                    const resRespostas = await axios.post('/respostas/filtrarperguntas/0', { perguntas: perguntas.map(o => o.id_pergunta), ...state.filtro });
                     if (resRespostas.data)
                         setRespostas(resRespostas.data);
                 }
@@ -99,12 +100,11 @@ export default function ResultadosEspecificos() {
                         </HomeCard>
                     </Grid>
                     {
-                        perguntas.map((o, i) =>
+                        respostas.body.map((o, i) =>
                             <Grid key={i} size={12}>
                                 <CardGrafico
                                     sequencia={i + 1}
-                                    pergunta={o}
-                                    respostas={respostas.filter(e => e.id_pergunta === o.id_pergunta)}
+                                    respostas={o}
                                 />
                             </Grid>
                         )

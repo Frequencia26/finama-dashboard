@@ -13,9 +13,10 @@ export default function Card({ title, buttonText, onClick, ...props }: Parameter
             border: '1px solid #a8a8a8ff',
             padding: 4,
             borderRadius: 3,
+            height: '70%',
             ...props.sx
         }}>
-            <Stack spacing={2}>
+            <Stack spacing={2} height='100%' justifyContent='center'>
                 {
                     !props.children ? <>
                         <Typography>

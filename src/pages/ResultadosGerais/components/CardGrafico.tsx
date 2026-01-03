@@ -1,20 +1,20 @@
 import { Card as CardMui, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography, type CardProps } from "@mui/material"
 import { pieArcLabelClasses, PieChart } from "@mui/x-charts";
 import { displayPercentage } from "../../../utils/displayPercentage";
-import type Resposta from "../../../types/Resposta";
 import type Curso from "../../../types/Curso";
 import type Pergunta from "../../../types/Pergunta";
+import type ServerResponse from "../../../types/ServerResponse";
 
 interface Parameters extends CardProps {
     sequencia: number;
     pergunta: Pergunta;
     cursos: Curso[];
-    respostas: Resposta[];
+    respostas: ServerResponse;
 }
 
 export default function CardGrafico({ sequencia, pergunta, cursos, respostas, ...props }: Parameters) {
-    const respostasSet = [...new Set(respostas.map(o => o.resposta))];
-    const tableMediaPrint = { '@media print': { fontSize: 9 } };
+    const respostasSet = respostas.respostasSet;
+    const tableMediaPrint = { fontSize: {xs: 8, sm: 12, md: 14}, '@media print': { fontSize: 9 } };
 
     return (
         <CardMui sx={{
@@ -33,7 +33,7 @@ export default function CardGrafico({ sequencia, pergunta, cursos, respostas, ..
                     {sequencia} - {pergunta.pergunta.replaceAll('[?]', '')}
                 </Typography>
                 <Typography sx={{ '@media print': { fontSize: 10, lineHeight: 0 } }}>
-                    {respostas.length} respostas
+                    {respostas.totalRespostas} respostas
                 </Typography>
                 {
                     (pergunta.tipo_pergunta !== 3 && pergunta.tipo_pergunta !== 4) ? <>
