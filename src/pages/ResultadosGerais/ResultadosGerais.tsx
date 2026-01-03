@@ -16,7 +16,6 @@ export default function ResultadosGerais() {
     const [alertText, setAlertText] = useState('');
     const [isFetching, setFetching] = useState(false);
 
-    const [perguntas, setPerguntas] = useState<Pergunta[]>([]);
     const [cursos, setCursos] = useState<Curso[]>([]);
     const [respostas, setRespostas] = useState<{ resposta: Resposta[], body: ServerResponse[]}>({resposta: [], body: []});
 
@@ -33,7 +32,6 @@ export default function ResultadosGerais() {
 
                 if (resPerguntas.data) {
                     const perguntas = resPerguntas.data as Pergunta[];
-                    setPerguntas(perguntas);
 
                     const resRespostas = await axios.post('/respostas/filtrarperguntas/1', { perguntas: perguntas.map(o => o.id_pergunta) });
                     if (resRespostas.data)
@@ -84,7 +82,6 @@ export default function ResultadosGerais() {
                             <Grid key={i} size={12}>
                                 <CardGrafico
                                     sequencia={i + 1}
-                                    pergunta={o.pergunta}
                                     cursos={cursos}
                                     respostas={o}
                                 />

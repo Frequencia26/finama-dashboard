@@ -18,7 +18,6 @@ export default function ResultadosEspecificos() {
     const { state } = useLocation();
     const navigate = useNavigate();
 
-    const [perguntas, setPerguntas] = useState<Pergunta[]>([]);
     const [respostas, setRespostas] = useState<{ resposta: Resposta[], body: ServerResponse[] }>({ resposta: [], body: [] });
 
     const isMainPage = state?.cargo === 1 && !state?.filtro?.id_turma && !state?.agrupamento;
@@ -35,7 +34,6 @@ export default function ResultadosEspecificos() {
 
                 if (resPerguntas.data) {
                     const perguntas = resPerguntas.data as Pergunta[];
-                    setPerguntas(state?.agrupamento ? perguntas.filter(o => o.id_agrupamento === state.agrupamento) : perguntas);
 
                     const resRespostas = await axios.post('/respostas/filtrarperguntas/0', { perguntas: perguntas.map(o => o.id_pergunta), ...state.filtro });
                     if (resRespostas.data)

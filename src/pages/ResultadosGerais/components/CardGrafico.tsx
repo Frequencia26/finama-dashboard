@@ -2,28 +2,30 @@ import { Card as CardMui, Paper, Stack, Table, TableBody, TableCell, TableContai
 import { pieArcLabelClasses, PieChart } from "@mui/x-charts";
 import { displayPercentage } from "../../../utils/displayPercentage";
 import type Curso from "../../../types/Curso";
-import type Pergunta from "../../../types/Pergunta";
 import type ServerResponse from "../../../types/ServerResponse";
 
 interface Parameters extends CardProps {
     sequencia: number;
-    pergunta: Pergunta;
     cursos: Curso[];
     respostas: ServerResponse;
 }
 
-export default function CardGrafico({ sequencia, pergunta, cursos, respostas, ...props }: Parameters) {
+export default function CardGrafico({ sequencia, cursos, respostas, ...props }: Parameters) {
     const respostasSet = respostas.respostasSet;
-    const tableMediaPrint = { fontSize: {xs: 8, sm: 12, md: 14}, '@media print': { fontSize: 9 } };
+    const pergunta = respostas.pergunta;
+    const respostaDigitada = pergunta.tipo_pergunta === 3 || pergunta.tipo_pergunta === 4;
+    const tableMediaPrint = { fontSize: { xs: 8, sm: 12, md: 14 }, '@media print': { fontSize: 9 } };
 
     return (
         <CardMui sx={{
             border: '1px solid #a8a8a8ff',
             padding: 4,
             borderRadius: 3,
+            boxShadow: 'none',
             '@media print': {
                 borderColor: 'black',
-                breakInside: 'avoid'
+                breakInside: 'avoid',
+                boxShadow: 'none',
             }
         }}
             {...props}
@@ -36,7 +38,7 @@ export default function CardGrafico({ sequencia, pergunta, cursos, respostas, ..
                     {respostas.totalRespostas} respostas
                 </Typography>
                 {
-                    (pergunta.tipo_pergunta !== 3 && pergunta.tipo_pergunta !== 4) ? <>
+                    !respostaDigitada ? <>
                         <TableContainer component={Paper}>
                             <Table size="small" border={1} sx={{ borderColor: '#c2c2c2ff' }}>
                                 <TableHead>
@@ -44,7 +46,7 @@ export default function CardGrafico({ sequencia, pergunta, cursos, respostas, ..
                                         <TableCell sx={tableMediaPrint}>Cursos</TableCell>
                                         {
                                             respostasSet.map(o =>
-                                                <TableCell sx={tableMediaPrint}>{o}</TableCell>
+                                                <TableCell sx={tableMediaPrint}>{o.resposta}</TableCell>
                                             )
                                         }
                                     </TableRow>
@@ -55,12 +57,14 @@ export default function CardGrafico({ sequencia, pergunta, cursos, respostas, ..
                                             <TableRow key={i}>
                                                 <TableCell sx={{ fontWeight: 'bold', ...tableMediaPrint }}>{o.nome_curso}</TableCell>
                                                 {
-                                                    respostasSet.map(s =>
+                                                    respostas.cursos?.find(c => c.curso === o.id_curso)?.respostas.map(r =>
                                                         <TableCell sx={tableMediaPrint}>
-                                                            {((respostas
-                                                                .filter(r => r.id_curso === o.id_curso && r.resposta === s).length
-                                                                / respostas.filter(r => r.id_curso === o.id_curso).length * 100) || 0)
-                                                                .toLocaleString('pt-br', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}%
+                                                            {r.porcentagem}
+                                                        </TableCell>
+                                                    ) ||
+                                                    respostasSet.map(() =>
+                                                        <TableCell sx={tableMediaPrint}>
+                                                            0,00%
                                                         </TableCell>
                                                     )
                                                 }
@@ -70,10 +74,9 @@ export default function CardGrafico({ sequencia, pergunta, cursos, respostas, ..
                                     <TableRow sx={{ bgcolor: '#cfcfcfff' }}>
                                         <TableCell sx={{ fontWeight: 'bold', ...tableMediaPrint }}>Todos os cursos</TableCell>
                                         {
-                                            respostasSet.map(s =>
+                                            respostasSet.map(o =>
                                                 <TableCell sx={{ fontWeight: 'bold', ...tableMediaPrint }}>
-                                                    {((respostas.filter(r => r.resposta === s).length / respostas.length * 100) || 0)
-                                                        .toLocaleString('pt-br', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}%
+                                                    {o.porcentagem}
                                                 </TableCell>
                                             )
                                         }
@@ -86,8 +89,8 @@ export default function CardGrafico({ sequencia, pergunta, cursos, respostas, ..
                                 {
                                     data: respostasSet.map((o, i) => ({
                                         id: i,
-                                        value: (respostas.filter(r => r.resposta === o).length / respostas.length * 100) || 0,
-                                        label: o
+                                        value: o.porcentagemNum,
+                                        label: o.resposta
                                     })),
                                     arcLabel: 'formattedValue',
                                     arcLabelRadius: 50,
@@ -110,13 +113,18 @@ export default function CardGrafico({ sequencia, pergunta, cursos, respostas, ..
                                 noData: 'Nenhum dado para mostrar.'
                             }}
                         />
-                    </> : respostas.map(o =>
-                        <CardMui sx={{ padding: 1 }}>
-                            <Typography>
-                                {o.resposta}
-                            </Typography>
-                        </CardMui>
-                    )
+                    </> :
+                        <Stack spacing={2} sx={{ height: 200, overflowY: 'auto', '@media print': { gap: 0, height: 'auto' } }}>
+                            {
+                                respostas.respostasSet.map((o, i) =>
+                                    <CardMui key={i} sx={{ padding: 1, flexShrink: 0, border: '1px solid #c2c2c2ff', boxShadow: 'none' }}>
+                                        <Typography sx={{ '@media print': { fontSize: 10 } }}>
+                                            {o.resposta}
+                                        </Typography>
+                                    </CardMui>
+                                )
+                            }
+                        </Stack>
                 }
             </Stack>
         </CardMui>

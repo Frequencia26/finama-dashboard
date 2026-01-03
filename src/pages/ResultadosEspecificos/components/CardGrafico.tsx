@@ -19,9 +19,11 @@ export default function CardGrafico({ sequencia, respostas, ...props }: Paramete
             border: '1px solid #a8a8a8ff',
             padding: 4,
             borderRadius: 3,
+            boxShadow: 'none',
             '@media print': {
                 borderColor: 'black',
-                breakInside: 'avoid'
+                breakInside: 'avoid',
+                boxShadow: 'none',
             }
         }}
             {...props}
@@ -40,8 +42,8 @@ export default function CardGrafico({ sequencia, respostas, ...props }: Paramete
                                 <TableHead>
                                     <TableRow sx={{ bgcolor: '#ecececff' }}>
                                         {
-                                            respostasSet.map(o => o.resposta).map((o, i) =>
-                                                <TableCell key={i} sx={tableMediaPrint}>{o}</TableCell>
+                                            respostasSet.map((o, i) =>
+                                                <TableCell key={i} sx={tableMediaPrint}>{o.resposta}</TableCell>
                                             )
                                         }
                                     </TableRow>
@@ -92,7 +94,7 @@ export default function CardGrafico({ sequencia, respostas, ...props }: Paramete
                         <Stack spacing={2} sx={{ height: 200, overflowY: 'auto', '@media print': { gap: 0, height: 'auto' } }}>
                             {
                                 respostas.respostasSet.map((o, i) =>
-                                    <CardMui key={i} sx={{ padding: 1, flexShrink: 0 }}>
+                                    <CardMui key={i} sx={{ padding: 1, flexShrink: 0, border: '1px solid #c2c2c2ff', boxShadow: 'none' }}>
                                         <Typography sx={{ '@media print': { fontSize: 10 } }}>
                                             {o.resposta}
                                         </Typography>

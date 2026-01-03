@@ -14,6 +14,7 @@ export default function Card({ title, buttonText, onClick, ...props }: Parameter
             padding: 4,
             borderRadius: 3,
             height: '70%',
+            boxShadow: 'none',
             ...props.sx
         }}>
             <Stack spacing={2} height='100%' justifyContent='center'>

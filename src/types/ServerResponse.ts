@@ -9,5 +9,15 @@ export default interface ServerResponse {
         porcentagem: string;
         porcentagemNum: number;
     }[],
-    totalRespostas: number
+    totalRespostas: number,
+    cursos?: {
+        curso: number;
+        total: number;
+        respostas: {
+            resposta: string;
+            quantidade: number;
+            porcentagem: string;
+            porcentagemNum: number;
+        }[]
+    }[]
 }
