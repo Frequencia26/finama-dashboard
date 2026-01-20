@@ -7,6 +7,7 @@ import { useEffect, useState } from "react"
 import type Curso from "../../types/Curso"
 import axios from "../../axios/createAxios"
 import Alert from "./components/Alert"
+import Button from "../../components/Button"
 
 export default function Home() {
     const [cursos, setCursos] = useState<Curso[]>([]);
@@ -42,7 +43,7 @@ export default function Home() {
             <Grid container marginTop={3} width='100%'>
                 <Grid size={{ sm: 1, md: 3 }} />
 
-                <Grid container size={{ sm: 10, md: 6 }} spacing={4}>
+                <Grid container size={{ sm: 10, md: 6 }} spacing={4} justifyContent='center'>
                     <Grid size={{ sm: 12, md: 6 }}>
                         <Card
                             title='Acesse o resultado geral da pesquisa com dados acumulados de todos os cursos.'
@@ -67,6 +68,16 @@ export default function Home() {
                             buttonText='Docentes'
                             onClick={() => navigate('/resultados', { state: { cargo: 2, titulo: 'Professores' } })}
                         />
+                    </Grid>
+                    <Grid size={{ sm: 12, md: 6 }}>
+                        <Card>
+                            <Button onClick={() => window.open('https://finama.pages.dev')}>
+                                ACESSAR FORMULÁRIO
+                            </Button>
+                            <Button onClick={() => window.open('https://adm-finama.pages.dev')}>
+                                ACESSAR SISTEMA DE ADMINISTRADOR
+                            </Button>
+                        </Card>
                     </Grid>
                 </Grid>
 

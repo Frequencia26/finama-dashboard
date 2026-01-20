@@ -65,12 +65,12 @@ export default function ResultadosEspecificos() {
                                     Acesse os resultados por turma ou professores da disciplina de Direito.
                                 </Typography>
                                 <Grid container spacing={2}>
-                                    <Grid size={6}>
+                                    <Grid size={{xs: 12, sm: 6}}>
                                         <Button fullWidth onClick={() => navigate('/turmas', { state: state.curso })}>
                                             Turmas
                                         </Button>
                                     </Grid>
-                                    <Grid size={6}>
+                                    <Grid size={{xs: 12, sm: 6}}>
                                         <Button fullWidth onClick={() => navigate('/professores', { state: state.curso })}>
                                             Professores
                                         </Button>

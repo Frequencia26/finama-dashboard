@@ -28,7 +28,7 @@ export default function Professores() {
         axios.get('/docentes/curso/' + curso.id_curso)
             .then(res => {
                 if (res.data)
-                    setDocentes(res.data);
+                    setDocentes(res.data.sort((a: Docente, b: Docente) => a.nome_docente > b.nome_docente ? 1 : -1));
             })
             .catch(() => setErrorText('Houve algum erro ao buscar professores!'))
             .finally(() => setFetching(false));
