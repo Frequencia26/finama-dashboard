@@ -15,9 +15,10 @@ export default function ResultadosGerais() {
     const [isAlertOpen, setAlertOpen] = useState(false);
     const [alertText, setAlertText] = useState('');
     const [isFetching, setFetching] = useState(false);
+    const [visualizacao, setVisualizacao] = useState(2);
 
     const [cursos, setCursos] = useState<Curso[]>([]);
-    const [respostas, setRespostas] = useState<{ resposta: Resposta[], body: ServerResponse[]}>({resposta: [], body: []});
+    const [respostas, setRespostas] = useState<{ resposta: Resposta[], body: ServerResponse[] }>({ resposta: [], body: [] });
 
     function setErrorText(error: string) {
         setAlertOpen(true); setAlertText(error);
@@ -84,6 +85,8 @@ export default function ResultadosGerais() {
                                     sequencia={i + 1}
                                     cursos={cursos}
                                     respostas={o}
+                                    visualizacao={visualizacao}
+                                    setVisualizacao={setVisualizacao}
                                 />
                             </Grid>
                         )
