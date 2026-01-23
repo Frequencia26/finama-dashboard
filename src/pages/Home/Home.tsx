@@ -31,7 +31,7 @@ export default function Home() {
             .finally(() => setFetching(false));
     }, []);
 
-    return (
+    return (<>
         <Stack alignItems='center' marginBottom={5}>
             <img src={logo} style={{ maxWidth: 750, width: '100%' }} />
             <Typography fontWeight='bold' fontSize={30} color={theme.palette.primary.main}>
@@ -91,5 +91,9 @@ export default function Home() {
                 <CircularProgress />
             </Backdrop>
         </Stack>
+        <Typography textAlign='right'>
+            versão 1.0.0
+        </Typography>
+    </>
     )
 }

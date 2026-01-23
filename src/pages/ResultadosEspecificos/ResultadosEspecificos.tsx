@@ -15,6 +15,7 @@ export default function ResultadosEspecificos() {
     const [isAlertOpen, setAlertOpen] = useState(false);
     const [alertText, setAlertText] = useState('');
     const [isFetching, setFetching] = useState(false);
+    const [visualizacao, setVisualizacao] = useState(2);
     const { state } = useLocation();
     const navigate = useNavigate();
 
@@ -36,6 +37,7 @@ export default function ResultadosEspecificos() {
                     const perguntas = resPerguntas.data as Pergunta[];
 
                     const resRespostas = await axios.post('/respostas/filtrarperguntas/0', { perguntas: perguntas.map(o => o.id_pergunta), ...state.filtro });
+                    console.log(resRespostas);
                     if (resRespostas.data)
                         setRespostas(resRespostas.data);
                 }
@@ -65,12 +67,12 @@ export default function ResultadosEspecificos() {
                                     Acesse os resultados por turma ou professores da disciplina de Direito.
                                 </Typography>
                                 <Grid container spacing={2}>
-                                    <Grid size={{xs: 12, sm: 6}}>
+                                    <Grid size={{ xs: 12, sm: 6 }}>
                                         <Button fullWidth onClick={() => navigate('/turmas', { state: state.curso })}>
                                             Turmas
                                         </Button>
                                     </Grid>
-                                    <Grid size={{xs: 12, sm: 6}}>
+                                    <Grid size={{ xs: 12, sm: 6 }}>
                                         <Button fullWidth onClick={() => navigate('/professores', { state: state.curso })}>
                                             Professores
                                         </Button>
@@ -103,6 +105,8 @@ export default function ResultadosEspecificos() {
                                 <CardGrafico
                                     sequencia={i + 1}
                                     respostas={o}
+                                    visualizacao={visualizacao}
+                                    setVisualizacao={setVisualizacao}
                                 />
                             </Grid>
                         )
